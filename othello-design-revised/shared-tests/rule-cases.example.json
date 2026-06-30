@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "cases": [
+    {
+      "caseId": "initial-black-legal-moves",
+      "caseType": "LEGAL_MOVES",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "...WB...",
+        "...BW...",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": null,
+      "expectedLegalMoves": ["D3", "C4", "F5", "E6"],
+      "expectedFlippedPositions": null,
+      "expectedBoardAfter": null,
+      "expectedNextPlayer": null,
+      "expectedPass": false,
+      "expectedGameOver": false,
+      "expectedBlackCount": 2,
+      "expectedWhiteCount": 2
+    },
+    {
+      "caseId": "initial-black-apply-d3",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "...WB...",
+        "...BW...",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D3",
+      "expectedLegalMoves": ["D3", "C4", "F5", "E6"],
+      "expectedFlippedPositions": ["D4"],
+      "expectedBoardAfter": [
+        "........",
+        "........",
+        "...B....",
+        "...BB...",
+        "...BW...",
+        "........",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedPass": false,
+      "expectedGameOver": false,
+      "expectedBlackCount": 4,
+      "expectedWhiteCount": 1
+    }
+  ]
+}
