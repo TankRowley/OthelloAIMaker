@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/othello/rule-cases.schema.json",
+  "title": "Othello shared rule cases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "cases"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/case" }
+    }
+  },
+  "$defs": {
+    "board": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": { "type": "string", "pattern": "^[BW.]{8}$" }
+    },
+    "coordinate": {
+      "type": "string",
+      "pattern": "^[A-H][1-8]$"
+    },
+    "coordinates": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/coordinate" }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caseId", "caseType"],
+      "properties": {
+        "caseId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "caseType": {
+          "enum": ["LEGAL_MOVES", "APPLY_MOVE", "PASS", "GAME_OVER", "OPENING_REPLAY"]
+        },
+        "boardBefore": { "$ref": "#/$defs/board" },
+        "player": { "enum": ["BLACK", "WHITE"] },
+        "move": {
+          "oneOf": [
+            { "$ref": "#/$defs/coordinate" },
+            { "type": "null" }
+          ]
+        },
+        "moveSequence": { "$ref": "#/$defs/coordinates" },
+        "expectedLegalMoves": { "$ref": "#/$defs/coordinates" },
+        "expectedMoveLegal": { "type": "boolean" },
+        "expectedFlippedPositions": { "$ref": "#/$defs/coordinates" },
+        "expectedBoardAfter": { "$ref": "#/$defs/board" },
+        "expectedNextPlayer": { "enum": ["BLACK", "WHITE"] },
+        "expectedPass": { "type": "boolean" },
+        "expectedGameOver": { "type": "boolean" },
+        "expectedWinner": { "enum": ["BLACK", "WHITE", "DRAW"] },
+        "expectedBlackCount": { "type": "integer", "minimum": 0, "maximum": 64 },
+        "expectedWhiteCount": { "type": "integer", "minimum": 0, "maximum": 64 },
+        "expectedMoveCount": { "type": "integer", "minimum": 0, "maximum": 60 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "caseType": { "const": "LEGAL_MOVES" } }, "required": ["caseType"] },
+          "then": {
+            "required": ["boardBefore", "player", "expectedLegalMoves"],
+            "properties": { "move": { "type": "null" } }
+          }
+        },
+        {
+          "if": { "properties": { "caseType": { "const": "APPLY_MOVE" } }, "required": ["caseType"] },
+          "then": { "required": ["boardBefore", "player", "move", "expectedMoveLegal"] }
+        },
+        {
+          "if": { "properties": { "caseType": { "const": "APPLY_MOVE" }, "expectedMoveLegal": { "const": true } }, "required": ["caseType", "expectedMoveLegal"] },
+          "then": { "required": ["expectedFlippedPositions", "expectedBoardAfter", "expectedNextPlayer"] }
+        },
+        {
+          "if": { "properties": { "caseType": { "const": "PASS" } }, "required": ["caseType"] },
+          "then": { "required": ["boardBefore", "player", "expectedNextPlayer", "expectedPass", "expectedGameOver"] }
+        },
+        {
+          "if": { "properties": { "caseType": { "const": "GAME_OVER" } }, "required": ["caseType"] },
+          "then": { "required": ["boardBefore", "player", "expectedGameOver", "expectedWinner", "expectedBlackCount", "expectedWhiteCount"] }
+        },
+        {
+          "if": { "properties": { "caseType": { "const": "OPENING_REPLAY" } }, "required": ["caseType"] },
+          "then": { "required": ["moveSequence", "expectedBoardAfter", "expectedNextPlayer", "expectedMoveCount", "expectedBlackCount", "expectedWhiteCount"] }
+        }
+      ]
+    }
+  }
+}

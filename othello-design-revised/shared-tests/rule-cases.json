@@ -1,0 +1,560 @@
+{
+  "schemaVersion": "1.0",
+  "cases": [
+    {
+      "caseId": "initial-black-legal-moves",
+      "caseType": "LEGAL_MOVES",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "...WB...",
+        "...BW...",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": null,
+      "expectedLegalMoves": ["D3", "C4", "F5", "E6"],
+      "expectedGameOver": false,
+      "expectedBlackCount": 2,
+      "expectedWhiteCount": 2
+    },
+    {
+      "caseId": "initial-white-legal-moves",
+      "caseType": "LEGAL_MOVES",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "...WB...",
+        "...BW...",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "WHITE",
+      "move": null,
+      "expectedLegalMoves": ["E3", "F4", "C5", "D6"],
+      "expectedGameOver": false,
+      "expectedBlackCount": 2,
+      "expectedWhiteCount": 2
+    },
+    {
+      "caseId": "flip-up",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "...B....",
+        "...W....",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["D4"],
+      "expectedFlippedPositions": ["D3"],
+      "expectedBoardAfter": [
+        "........",
+        "...B....",
+        "...B....",
+        "...B....",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "flip-down",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "...W....",
+        "...B....",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["D4"],
+      "expectedFlippedPositions": ["D5"],
+      "expectedBoardAfter": [
+        "........",
+        "........",
+        "........",
+        "...B....",
+        "...B....",
+        "...B....",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "flip-left",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        ".BW.....",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["D4"],
+      "expectedFlippedPositions": ["C4"],
+      "expectedBoardAfter": [
+        "........",
+        "........",
+        "........",
+        ".BBB....",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "flip-right",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "....WB..",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["D4"],
+      "expectedFlippedPositions": ["E4"],
+      "expectedBoardAfter": [
+        "........",
+        "........",
+        "........",
+        "...BBB..",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "flip-up-left",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        ".B......",
+        "..W.....",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["D4"],
+      "expectedFlippedPositions": ["C3"],
+      "expectedBoardAfter": [
+        "........",
+        ".B......",
+        "..B.....",
+        "...B....",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "flip-up-right",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        ".....B..",
+        "....W...",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["D4"],
+      "expectedFlippedPositions": ["E3"],
+      "expectedBoardAfter": [
+        "........",
+        ".....B..",
+        "....B...",
+        "...B....",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "flip-down-left",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "..W.....",
+        ".B......",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["D4"],
+      "expectedFlippedPositions": ["C5"],
+      "expectedBoardAfter": [
+        "........",
+        "........",
+        "........",
+        "...B....",
+        "..B.....",
+        ".B......",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "flip-down-right",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "....W...",
+        ".....B..",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["D4"],
+      "expectedFlippedPositions": ["E5"],
+      "expectedBoardAfter": [
+        "........",
+        "........",
+        "........",
+        "...B....",
+        "....B...",
+        ".....B..",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "flip-eight-directions",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        ".B.B.B..",
+        "..WWW...",
+        ".BW.WB..",
+        "..WWW...",
+        ".B.B.B..",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["D4"],
+      "expectedFlippedPositions": ["C3", "D3", "E3", "C4", "E4", "C5", "D5", "E5"],
+      "expectedBoardAfter": [
+        "........",
+        ".B.B.B..",
+        "..BBB...",
+        ".BBBBB..",
+        "..BBB...",
+        ".B.B.B..",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 17,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "corner-move-a1",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        ".WB.....",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "A1",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["A1"],
+      "expectedFlippedPositions": ["B1"],
+      "expectedBoardAfter": [
+        "BBB.....",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "edge-move-a4",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        ".WB.....",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "A4",
+      "expectedMoveLegal": true,
+      "expectedLegalMoves": ["A4"],
+      "expectedFlippedPositions": ["B4"],
+      "expectedBoardAfter": [
+        "........",
+        "........",
+        "........",
+        "BBB.....",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "WHITE",
+      "expectedGameOver": false,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "single-legal-move",
+      "caseType": "LEGAL_MOVES",
+      "boardBefore": [
+        "WB......",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "WHITE",
+      "move": null,
+      "expectedLegalMoves": ["C1"],
+      "expectedGameOver": false,
+      "expectedBlackCount": 1,
+      "expectedWhiteCount": 1
+    },
+    {
+      "caseId": "pass-then-opponent-can-move",
+      "caseType": "PASS",
+      "boardBefore": [
+        "WB......",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "expectedNextPlayer": "WHITE",
+      "expectedPass": true,
+      "expectedGameOver": false,
+      "expectedBlackCount": 1,
+      "expectedWhiteCount": 1
+    },
+    {
+      "caseId": "game-over-two-consecutive-passes",
+      "caseType": "GAME_OVER",
+      "boardBefore": [
+        "BBBBBBB.",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB"
+      ],
+      "player": "BLACK",
+      "expectedGameOver": true,
+      "expectedWinner": "BLACK",
+      "expectedBlackCount": 63,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "game-over-full-board",
+      "caseType": "GAME_OVER",
+      "boardBefore": [
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB",
+        "BBBBBBBB"
+      ],
+      "player": "WHITE",
+      "expectedGameOver": true,
+      "expectedWinner": "BLACK",
+      "expectedBlackCount": 64,
+      "expectedWhiteCount": 0
+    },
+    {
+      "caseId": "game-over-draw",
+      "caseType": "GAME_OVER",
+      "boardBefore": [
+        "BWBWBWBW",
+        "WBWBWBWB",
+        "BWBWBWBW",
+        "WBWBWBWB",
+        "BWBWBWBW",
+        "WBWBWBWB",
+        "BWBWBWBW",
+        "WBWBWBWB"
+      ],
+      "player": "BLACK",
+      "expectedGameOver": true,
+      "expectedWinner": "DRAW",
+      "expectedBlackCount": 32,
+      "expectedWhiteCount": 32
+    },
+    {
+      "caseId": "illegal-non-flipping-move",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "...WB...",
+        "...BW...",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "A1",
+      "expectedMoveLegal": false,
+      "expectedLegalMoves": ["D3", "C4", "F5", "E6"]
+    },
+    {
+      "caseId": "illegal-occupied-square",
+      "caseType": "APPLY_MOVE",
+      "boardBefore": [
+        "........",
+        "........",
+        "........",
+        "...WB...",
+        "...BW...",
+        "........",
+        "........",
+        "........"
+      ],
+      "player": "BLACK",
+      "move": "D4",
+      "expectedMoveLegal": false,
+      "expectedLegalMoves": ["D3", "C4", "F5", "E6"]
+    },
+    {
+      "caseId": "opening-replay-four-moves",
+      "caseType": "OPENING_REPLAY",
+      "moveSequence": ["D3", "C3", "C4", "C5"],
+      "expectedBoardAfter": [
+        "........",
+        "........",
+        "..WB....",
+        "..WBB...",
+        "..WWW...",
+        "........",
+        "........",
+        "........"
+      ],
+      "expectedNextPlayer": "BLACK",
+      "expectedMoveCount": 4,
+      "expectedBlackCount": 3,
+      "expectedWhiteCount": 5
+    }
+  ]
+}

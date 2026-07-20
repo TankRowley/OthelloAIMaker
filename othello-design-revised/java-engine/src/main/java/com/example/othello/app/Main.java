@@ -1,10 +1,13 @@
 package com.example.othello.app;
 
-import com.example.othello.engine.GameEngine;
+import com.example.othello.cui.CuiApp;
 
-public class Main {
+/** CUI版オセロのエントリーポイントです。 */
+public final class Main {
+    private Main() {
+    }
+
     public static void main(String[] args) {
-        GameEngine gameStart = new GameEngine();
-        gameStart.gameStart();
+        new CuiApp().runInteractive();
     }
 }

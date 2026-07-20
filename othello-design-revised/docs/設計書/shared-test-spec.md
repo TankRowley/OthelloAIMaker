@@ -34,8 +34,11 @@ JavaとPythonは別々に盤面処理を実装します。そのため、片方�
 ## 2. 保存場所
 
 ```text
+shared-tests/rule-cases.schema.json
 shared-tests/rule-cases.json
 ```
+
+`rule-cases.schema.json` は形式を機械検証するJSON Schema、`rule-cases.json` はJava/Pythonが共通で実行する正式ケースです。
 
 ## 3. 共通表現
 
@@ -105,6 +108,8 @@ A1, B1, ..., H1, A2, ..., H8
 - 着手後盤面
 - 次手番
 - 石数
+- `expectedMoveLegal`で合法・不正を明示する
+- `expectedMoveLegal`が`true`の場合は、`expectedFlippedPositions`、`expectedBoardAfter`、`expectedNextPlayer`を必須とする
 
 ### PASS
 
@@ -146,6 +151,11 @@ A1, B1, ..., H1, A2, ..., H8
 - 開幕局面の手順再生
 
 ## 7. 実行条件
+
+- `schemaVersion`は`1.0`とする
+- `caseId`はファイル内で一意にする
+- 座標配列は座標順に並べ、重複を許可しない
+- 実行前に`rule-cases.schema.json`で形式を検証する
 
 ### Java
 
