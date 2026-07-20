@@ -198,6 +198,12 @@ A/Bの実装を待たず、仕様に沿った小さなログを手作業で用�
 - CからA/Bへ：共通テストと開幕形式
 - C内部の後続作業へ：仮ログとデータ規則
 
+#### C0-01/C0-02 成果物
+
+- 共通データ契約：[`data-contract.md`](./data-contract.md)
+- 共通ルールケースSchema：[`rule-cases.schema.json`](../shared-tests/rule-cases.schema.json)
+- 正式な共通ルールケース：[`rule-cases.json`](../shared-tests/rule-cases.json)
+
 ### 次へ進んでよい条件
 
 - [ ] A/Bが全共通テストで一致する
